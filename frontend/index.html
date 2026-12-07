@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTech DF | Logística Reversa de Eletrônicos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">♻</div>
+        <h1>EcoTech DF <span class="equipe-tag">Equipe ByteVerde</span></h1>
+      </a>
+      <nav>
+        <a href="index.html" class="ativo">Pontos de Coleta</a>
+        <a href="cadastrar_ponto.html">Cadastrar Ponto</a>
+        <a href="sobre.html">Sobre Green IT</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">Green IT &amp; Logística Reversa no DF</span>
+        <h2>Descarte corporativo e consciente de lixo eletrônico</h2>
+        <p>Localize Pontos de Entrega Voluntária (PEVs) verificados no Distrito Federal por região administrativa e tipo de resíduo.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong id="total-pontos">0</strong>
+          <span>Pontos exibidos</span>
+        </div>
+        <div class="stat-box">
+          <strong id="total-regioes">0</strong>
+          <span>Regiões ativas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="filtros-wrapper">
+      <div class="filtros">
+        <div class="input-group">
+          <label for="filtro-regiao">Região Administrativa</label>
+          <select id="filtro-regiao">
+            <option value="">Todas as Regiões do DF</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="filtro-tipo">Tipo de Material</label>
+          <input type="text" id="filtro-tipo" placeholder="Ex: pilhas, baterias, placas, celulares...">
+        </div>
+        <div class="filtros-botoes">
+          <button id="btn-filtrar">Buscar Pontos</button>
+          <button id="btn-limpar" class="btn-secundario">Limpar</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="mensagem" class="mensagem"></div>
+    <section id="lista-pontos" class="grid-pontos"></section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong>EcoTech DF</strong> — Projeto Final SENAI-DF (Módulo 6)
+      </div>
+      <div>
+        <strong>Equipe ByteVerde:</strong> Igor Gabriel Silva Alves • Integrante 2 • Integrante 3 • Integrante 4
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/listar_pontos.js"></script>
+</body>
+</html>

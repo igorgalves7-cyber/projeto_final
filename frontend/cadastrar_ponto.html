@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Ponto | EcoTech DF</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">♻</div>
+        <h1>EcoTech DF <span class="equipe-tag">Equipe ByteVerde</span></h1>
+      </a>
+      <nav>
+        <a href="index.html">Pontos de Coleta</a>
+        <a href="cadastrar_ponto.html" class="ativo">Cadastrar Ponto</a>
+        <a href="sobre.html">Sobre Green IT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="form-card">
+      <div class="form-header">
+        <h2 id="titulo-form">Cadastrar Novo Ponto de Descarte</h2>
+        <p>Preencha apenas pontos oficiais verificados com fonte confiável.</p>
+      </div>
+
+      <div id="mensagem" class="mensagem"></div>
+
+      <form id="form-ponto" class="form-ponto">
+        <div class="form-row">
+          <div class="campo">
+            <label for="nome">Nome do Local *</label>
+            <input type="text" id="nome" required minlength="3" placeholder="Ex: Shopping Conjunto Nacional">
+          </div>
+
+          <div class="campo">
+            <label for="regiao_id">Região Administrativa *</label>
+            <select id="regiao_id" required>
+              <option value="">Selecione uma região...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="endereco">Endereço Completo *</label>
+          <input type="text" id="endereco" required minlength="5" placeholder="Ex: SDN Lote Único - Asa Norte, Brasília - DF">
+        </div>
+
+        <div class="campo">
+          <label for="tipos_aceitos">Materiais Aceitos (separados por vírgula) *</label>
+          <input type="text" id="tipos_aceitos" required minlength="3" placeholder="Ex: pilhas, baterias, celulares, computadores">
+        </div>
+
+        <div class="form-row">
+          <div class="campo">
+            <label for="horario">Horário de Funcionamento *</label>
+            <input type="text" id="horario" required minlength="3" placeholder="Ex: Seg a Sáb, 10h às 22h">
+          </div>
+
+          <div class="campo">
+            <label for="contato">Contato (Telefone ou E-mail)</label>
+            <input type="text" id="contato" placeholder="Ex: (61) 3000-0000">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="fonte">Fonte da Informação *</label>
+          <input type="text" id="fonte" required minlength="3" placeholder="Ex: Secti-DF / Reciclotech (secti.df.gov.br)">
+        </div>
+
+        <div class="acoes" style="margin-top: 0.5rem;">
+          <button type="submit" id="btn-salvar">Salvar Ponto</button>
+          <a href="index.html" class="btn btn-secundario">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong>EcoTech DF</strong> — Projeto Final SENAI-DF (Módulo 6)
+      </div>
+      <div>
+        <strong>Equipe ByteVerde:</strong> Igor Gabriel Silva Alves • Integrante 2 • Integrante 3 • Integrante 4
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/cadastrar_ponto.js"></script>
+</body>
+</html>
