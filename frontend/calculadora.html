@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Descarte | ECOTECH.DF</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">♻</span>
+        <div class="brand-text">
+          <strong>ECOTECH.DF</strong>
+          <span>DIRETORIO DE E-LIXO // BYTEVERDE</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">MENU</button>
+
+      <nav id="nav-menu">
+        <a href="index.html">01. Pontos de Coleta</a>
+        <a href="calculadora.html" class="ativo">02. Calculadora</a>
+        <a href="cadastrar_ponto.html">03. Novo Ponto</a>
+        <a href="sobre.html">04. Green IT</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <span class="hero-badge">IMPACTO AMBIENTAL COLETIVO</span>
+        <h2>Calculadora de Descarte Eletrônico</h2>
+        <p>Registre os equipamentos que você destinou corretamente e acompanhe o volume total reciclado pela comunidade no DF.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="mensagem" class="mensagem" style="border: 2.5px solid #111; border-radius: 10px; margin-bottom: 1.5rem;"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <strong id="calc-total-kg">0 kg</strong>
+        <span>Total de lixo eletrônico destinado corretamente</span>
+      </div>
+      <div class="kpi-card">
+        <strong id="calc-co2">0 kg</strong>
+        <span>Emissões de CO₂ evitadas na atmosfera (estimativa)</span>
+      </div>
+      <div class="kpi-card">
+        <strong id="calc-categorias">0</strong>
+        <span>Categorias de resíduos registradas</span>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <section class="form-card" style="margin: 0; max-width: 100%;">
+        <div class="form-header">
+          <h3>Registrar Novo Descarte</h3>
+          <p>Informe a categoria e o peso aproximado em quilos (kg).</p>
+        </div>
+        <form id="form-descarte" class="form-ponto">
+          <div class="campo">
+            <label for="tipo-descarte">Categoria do Material *</label>
+            <select id="tipo-descarte" required>
+              <option value="Computadores e Notebooks">Computadores e Notebooks (~2,5 kg/un)</option>
+              <option value="Celulares e Tablets">Celulares e Tablets (~0,2 kg/un)</option>
+              <option value="Pilhas e Baterias">Pilhas e Baterias</option>
+              <option value="Monitores e TVs">Monitores e TVs (~5,0 kg/un)</option>
+              <option value="Cabos e Periféricos">Cabos, Teclados, Mouses e Carregadores</option>
+              <option value="Eletrodomésticos Portáteis">Eletrodomésticos Portáteis</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="quilos-descarte">Peso Estimado (kg) *</label>
+            <input type="number" id="quilos-descarte" step="0.1" min="0.1" max="5000" required placeholder="Ex: 3.5">
+          </div>
+
+          <button type="submit">Registrar Descarte</button>
+        </form>
+      </section>
+
+      <section class="chart-card">
+        <div class="form-header">
+          <h3>Resíduos Reciclados por Categoria (kg)</h3>
+          <p>Distribuição acumulada no banco de dados da plataforma.</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="grafico-descartes"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>ECOTECH.DF</strong> — Projeto Integrador SENAI-DF (Módulo 6)
+      </div>
+      <div class="footer-team">
+        Equipe ByteVerde: Arthur S. de Almeida • Enzo M. G. Peres • Igor G. S. Alves • Thiago H. A. Lima
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/calculadora.js"></script>
+</body>
+</html>

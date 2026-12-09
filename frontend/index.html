@@ -3,79 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EcoTech DF | Logística Reversa de Eletrônicos</title>
+  <title>ECOTECH.DF — Diretório de Logística Reversa</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <div class="navbar-container">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="index.html" class="brand">
-        <div class="brand-icon">♻</div>
-        <h1>EcoTech DF <span class="equipe-tag">Equipe ByteVerde</span></h1>
+        <span class="brand-mark" aria-hidden="true">♻</span>
+        <div class="brand-text">
+          <strong>ECOTECH.DF</strong>
+          <span>DIRETORIO DE E-LIXO // BYTEVERDE</span>
+        </div>
       </a>
-      <nav>
-        <a href="index.html" class="ativo">Pontos de Coleta</a>
-        <a href="cadastrar_ponto.html">Cadastrar Ponto</a>
-        <a href="sobre.html">Sobre Green IT</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">MENU</button>
+
+      <nav id="nav-menu">
+        <a href="index.html" class="ativo">01. Pontos de Coleta</a>
+        <a href="calculadora.html">02. Calculadora</a>
+        <a href="cadastrar_ponto.html">03. Novo Ponto</a>
+        <a href="sobre.html">04. Green IT</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-text">
-        <span class="hero-badge">Green IT &amp; Logística Reversa no DF</span>
-        <h2>Descarte corporativo e consciente de lixo eletrônico</h2>
-        <p>Localize Pontos de Entrega Voluntária (PEVs) verificados no Distrito Federal por região administrativa e tipo de resíduo.</p>
+  <section class="mast">
+    <div class="mast-inner">
+      <div class="mast-title">
+        <span class="kicker">DISTRITO FEDERAL • LOGÍSTICA REVERSA</span>
+        <h1>Mapeamento de Pontos de Entrega Voluntária</h1>
       </div>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <strong id="total-pontos">0</strong>
-          <span>Pontos exibidos</span>
+
+      <div class="mast-metrics">
+        <div class="metric-cell">
+          <span class="metric-label">PONTOS ATIVOS</span>
+          <strong id="total-pontos">00</strong>
         </div>
-        <div class="stat-box">
-          <strong id="total-regioes">0</strong>
-          <span>Regiões ativas</span>
+        <div class="metric-cell">
+          <span class="metric-label">REGIÕES (RAs)</span>
+          <strong id="total-regioes-txt">00</strong>
         </div>
       </div>
     </div>
   </section>
 
-  <main>
-    <section class="filtros-wrapper">
-      <div class="filtros">
-        <div class="input-group">
-          <label for="filtro-regiao">Região Administrativa</label>
-          <select id="filtro-regiao">
-            <option value="">Todas as Regiões do DF</option>
-          </select>
+  <main class="container">
+    <section class="map-workspace">
+      <div class="toolbar">
+        <div class="filter-fields">
+          <div class="field-box">
+            <label for="filtro-regiao">REGIÃO ADMINISTRATIVA</label>
+            <select id="filtro-regiao">
+              <option value="">Todas as RAs do DF</option>
+            </select>
+          </div>
+
+          <div class="field-box">
+            <label for="filtro-tipo">MATERIAL / EQUIPAMENTO</label>
+            <input type="text" id="filtro-tipo" placeholder="pilhas, baterias, placas, celulares...">
+          </div>
+
+          <div class="filter-btns">
+            <button id="btn-filtrar" class="btn-solid">Aplicar Filtro</button>
+            <button id="btn-limpar" class="btn-outline">Resetar</button>
+          </div>
         </div>
-        <div class="input-group">
-          <label for="filtro-tipo">Tipo de Material</label>
-          <input type="text" id="filtro-tipo" placeholder="Ex: pilhas, baterias, placas, celulares...">
-        </div>
-        <div class="filtros-botoes">
-          <button id="btn-filtrar">Buscar Pontos</button>
-          <button id="btn-limpar" class="btn-secundario">Limpar</button>
+
+        <div class="tool-btns">
+          <button id="btn-mais-proximo" class="btn-accent">Mais Próximo (GPS)</button>
+          <button id="btn-gerar-pdf" class="btn-outline">Exportar PDF</button>
         </div>
       </div>
+
+      <div id="mensagem" class="mensagem"></div>
+      <section id="resultado-proximo" class="banner-proximo oculto"></section>
+
+      <div id="mapa-df"></div>
     </section>
 
-    <div id="mensagem" class="mensagem"></div>
-    <section id="lista-pontos" class="grid-pontos"></section>
+    <section class="directory-section">
+      <div class="directory-head">
+        <h2>Índice de Locais Verificados</h2>
+        <span class="mono-hint">CLIQUE EM "ROTA" PARA ABRIR NO GOOGLE MAPS</span>
+      </div>
+
+      <section id="lista-pontos" class="directory-list"></section>
+    </section>
   </main>
 
   <footer>
-    <div class="footer-content">
+    <div class="footer-inner">
       <div>
-        <strong>EcoTech DF</strong> — Projeto Final SENAI-DF (Módulo 6)
+        <strong>ECOTECH.DF</strong> — Projeto Integrador SENAI-DF (Módulo 6)
       </div>
-      <div>
-        <strong>Equipe ByteVerde:</strong> Igor Gabriel Silva Alves • Integrante 2 • Integrante 3 • Integrante 4
+      <div class="footer-team">
+        Equipe ByteVerde: Arthur S. de Almeida • Enzo M. G. Peres • Igor G. S. Alves • Thiago H. A. Lima
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/listar_pontos.js"></script>
 </body>

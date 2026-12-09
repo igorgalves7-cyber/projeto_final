@@ -3,32 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Green IT | EcoTech DF</title>
+  <title>Sobre Green IT | ECOTECH.DF</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <div class="navbar-container">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="index.html" class="brand">
-        <div class="brand-icon">♻</div>
-        <h1>EcoTech DF <span class="equipe-tag">Equipe ByteVerde</span></h1>
+        <span class="brand-mark" aria-hidden="true">♻</span>
+        <div class="brand-text">
+          <strong>ECOTECH.DF</strong>
+          <span>DIRETORIO DE E-LIXO // BYTEVERDE</span>
+        </div>
       </a>
-      <nav>
-        <a href="index.html">Pontos de Coleta</a>
-        <a href="cadastrar_ponto.html">Cadastrar Ponto</a>
-        <a href="sobre.html" class="ativo">Sobre Green IT</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">MENU</button>
+
+      <nav id="nav-menu">
+        <a href="index.html">01. Pontos de Coleta</a>
+        <a href="calculadora.html">02. Calculadora</a>
+        <a href="cadastrar_ponto.html">03. Novo Ponto</a>
+        <a href="sobre.html" class="ativo">04. Green IT</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <article class="conteudo-sobre">
       <h2>Green IT e o Impacto do Lixo Eletrônico</h2>
       <p>
         A <strong>Green IT (Tecnologia da Informação Verde)</strong> reúne práticas corporativas e técnicas para reduzir o consumo energético de infraestrutura, prolongar o ciclo de vida de equipamentos e garantir a destinação ambientalmente adequada de resíduos eletroeletrônicos.
       </p>
 
-      <div class="kpi-grid">
+      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
         <div class="kpi-card">
           <strong>62 Mi ton</strong>
           <span>Lixo eletrônico gerado no mundo em 2022 (Global E-waste Monitor)</span>
@@ -41,7 +48,7 @@
           <strong>126 PEVs</strong>
           <span>Pontos de Entrega Voluntária mapeados no Distrito Federal</span>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" style="background: var(--violet);">
           <strong>945 TWh</strong>
           <span>Consumo estimado de datacenters até 2030 impulsionado por IA (IEA)</span>
         </div>
@@ -67,14 +74,22 @@
   </main>
 
   <footer>
-    <div class="footer-content">
+    <div class="footer-inner">
       <div>
-        <strong>EcoTech DF</strong> — Projeto Final SENAI-DF (Módulo 6)
+        <strong>ECOTECH.DF</strong> — Projeto Integrador SENAI-DF (Módulo 6)
       </div>
-      <div>
-        <strong>Equipe ByteVerde:</strong> Igor Gabriel Silva Alves • Integrante 2 • Integrante 3 • Integrante 4
+      <div class="footer-team">
+        Equipe ByteVerde: Arthur S. de Almeida • Enzo M. G. Peres • Igor G. S. Alves • Thiago H. A. Lima
       </div>
     </div>
   </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => navMenu.classList.toggle("aberto"));
+    }
+  </script>
 </body>
 </html>

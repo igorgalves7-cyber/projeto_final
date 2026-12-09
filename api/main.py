@@ -1,26 +1,26 @@
-from fastapi import FastAPI, HTTPException
-from database import engine, Base
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from database import Base, engine
+from popular_banco import popular_dados
 from routers import pontos
 
-from . import popular_banco
-
 Base.metadata.create_all(bind=engine)
+popular_dados()
 
-app = FastAPI(title="projeto_final")
+app = FastAPI(title="EcoTech DF - Descarte Consciente de Eletrônicos")
 
-app.middleware(
+app.add_middleware(
     CORSMiddleware,
-    allow_origin=["*"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(popular_banco.router)
 app.include_router(pontos.router)
 
 @app.get("/")
-def razi():
+def raiz():
     return {
-        "mesangem": "projeto_final", "docs": "/docs" ,
+        "mensagem": "API EcoTech DF online",
+        "docs": "/docs",
     }

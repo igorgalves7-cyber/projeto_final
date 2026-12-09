@@ -3,32 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerenciar Ponto | EcoTech DF</title>
+  <title>Gerenciar Ponto | ECOTECH.DF</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <div class="navbar-container">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="index.html" class="brand">
-        <div class="brand-icon">♻</div>
-        <h1>EcoTech DF <span class="equipe-tag">Equipe ByteVerde</span></h1>
+        <span class="brand-mark" aria-hidden="true">♻</span>
+        <div class="brand-text">
+          <strong>ECOTECH.DF</strong>
+          <span>DIRETORIO DE E-LIXO // BYTEVERDE</span>
+        </div>
       </a>
-      <nav>
-        <a href="index.html">Pontos de Coleta</a>
-        <a href="cadastrar_ponto.html" class="ativo">Cadastrar Ponto</a>
-        <a href="sobre.html">Sobre Green IT</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">MENU</button>
+
+      <nav id="nav-menu">
+        <a href="index.html">01. Pontos de Coleta</a>
+        <a href="calculadora.html">02. Calculadora</a>
+        <a href="cadastrar_ponto.html" class="ativo">03. Novo Ponto</a>
+        <a href="sobre.html">04. Green IT</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <div class="form-card">
       <div class="form-header">
         <h2 id="titulo-form">Cadastrar Novo Ponto de Descarte</h2>
         <p>Preencha apenas pontos oficiais verificados com fonte confiável.</p>
       </div>
 
-      <div id="mensagem" class="mensagem"></div>
+      <div id="mensagem" class="mensagem" style="border: 2.5px solid #111; border-radius: 8px; margin-bottom: 1.2rem;"></div>
 
       <form id="form-ponto" class="form-ponto">
         <div class="form-row">
@@ -67,6 +74,18 @@
           </div>
         </div>
 
+        <div class="form-row">
+          <div class="campo">
+            <label for="latitude">Latitude (opcional p/ Mapa)</label>
+            <input type="number" step="any" id="latitude" placeholder="Ex: -15.7916">
+          </div>
+
+          <div class="campo">
+            <label for="longitude">Longitude (opcional p/ Mapa)</label>
+            <input type="number" step="any" id="longitude" placeholder="Ex: -47.8828">
+          </div>
+        </div>
+
         <div class="campo">
           <label for="fonte">Fonte da Informação *</label>
           <input type="text" id="fonte" required minlength="3" placeholder="Ex: Secti-DF / Reciclotech (secti.df.gov.br)">
@@ -81,12 +100,12 @@
   </main>
 
   <footer>
-    <div class="footer-content">
+    <div class="footer-inner">
       <div>
-        <strong>EcoTech DF</strong> — Projeto Final SENAI-DF (Módulo 6)
+        <strong>ECOTECH.DF</strong> — Projeto Integrador SENAI-DF (Módulo 6)
       </div>
-      <div>
-        <strong>Equipe ByteVerde:</strong> Igor Gabriel Silva Alves • Integrante 2 • Integrante 3 • Integrante 4
+      <div class="footer-team">
+        Equipe ByteVerde: Arthur S. de Almeida • Enzo M. G. Peres • Igor G. S. Alves • Thiago H. A. Lima
       </div>
     </div>
   </footer>

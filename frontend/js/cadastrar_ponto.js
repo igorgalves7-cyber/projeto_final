@@ -3,6 +3,12 @@ const tituloForm = document.getElementById("titulo-form");
 const selectRegiao = document.getElementById("regiao_id");
 const divMensagem = document.getElementById("mensagem");
 
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => navMenu.classList.toggle("aberto"));
+}
+
 const params = new URLSearchParams(window.location.search);
 const pontoId = params.get("id");
 
@@ -43,6 +49,8 @@ async function carregarDadosEdicao() {
     document.getElementById("tipos_aceitos").value = ponto.tipos_aceitos;
     document.getElementById("horario").value = ponto.horario;
     document.getElementById("contato").value = ponto.contato || "";
+    document.getElementById("latitude").value = ponto.latitude ?? "";
+    document.getElementById("longitude").value = ponto.longitude ?? "";
     document.getElementById("fonte").value = ponto.fonte;
   } catch (erro) {
     mostrarMensagem("Erro ao carregar dados do ponto.", "erro");
@@ -52,6 +60,9 @@ async function carregarDadosEdicao() {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  const latVal = document.getElementById("latitude").value.trim();
+  const lonVal = document.getElementById("longitude").value.trim();
+
   const payload = {
     nome: document.getElementById("nome").value.trim(),
     regiao_id: Number(selectRegiao.value),
@@ -59,7 +70,9 @@ form.addEventListener("submit", async (e) => {
     tipos_aceitos: document.getElementById("tipos_aceitos").value.trim(),
     horario: document.getElementById("horario").value.trim(),
     contato: document.getElementById("contato").value.trim() || null,
-    fonte: document.getElementById("fonte").value.trim()
+    latitude: latVal ? Number(latVal) : null,
+    longitude: lonVal ? Number(lonVal) : null,
+    fonte: document.getElementById("fonte").value.trim(),
   };
 
   if (!payload.regiao_id) {
@@ -74,7 +87,7 @@ form.addEventListener("submit", async (e) => {
     const resp = await fetch(url, {
       method: metodo,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
 
     if (resp.ok) {
@@ -87,7 +100,7 @@ form.addEventListener("submit", async (e) => {
       }, 1200);
     } else {
       const erroDados = await resp.json();
-      mostrarMensagem(erroDados.detail || "Erro ao salvar os dados. Verifique os campos.", "erro");
+      mostrarMensagem(erroDados.detail || "Erro ao salvar os dados.", "erro");
     }
   } catch (erro) {
     mostrarMensagem("Falha de conexão com a API.", "erro");
