@@ -22,14 +22,36 @@ let mapa = null;
 let camadaMarcadores = null;
 let marcadorUsuario = null;
 
+const iconeEcoTech = L.divIcon({
+  className: "pino-ecotech",
+  html: `<div style="
+    background: #a3e635;
+    border: 2.5px solid #111111;
+    box-shadow: 3px 3px 0px #111111;
+    width: 24px;
+    height: 24px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">
+    <span style="width: 7px; height: 7px; background: #111111; border-radius: 50%;"></span>
+  </div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 24],
+  popupAnchor: [0, -24]
+});
+
 function formatarDoisDigitos(num) {
   return String(num).padStart(2, "0");
 }
 
 function inicializarMapa() {
   mapa = L.map("mapa-df").setView([-15.7942, -47.8822], 11);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap",
+    maxZoom: 19
   }).addTo(mapa);
   camadaMarcadores = L.layerGroup().addTo(mapa);
 }
@@ -55,7 +77,7 @@ function atualizarMarcadoresMapa(pontos) {
         </div>
       `;
 
-      const marker = L.marker([ponto.latitude, ponto.longitude]).bindPopup(popupHtml);
+      const marker = L.marker([ponto.latitude, ponto.longitude], { icon: iconeEcoTech }).bindPopup(popupHtml);
       camadaMarcadores.addLayer(marker);
       bounds.push([ponto.latitude, ponto.longitude]);
     }
